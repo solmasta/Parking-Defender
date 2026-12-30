@@ -284,7 +284,8 @@ const last=()=>{const r=[...M.values()].filter(r=>!r.ex).sort((a,b)=>b.at-a.at)[
 async function start(k){const kept=!!k?.D;if(k?.S){S={...S,...k.S};D=k.D||D;ME=k.ME||ME}if(S.cur==='ex')S.cur=null;let want=S.cur;go(S.v);const use=async n=>{try{return await window.claude?.use?.(n)||null}catch{return null}};
  try{L=await odb();for(const [i,v] of await every('pics'))pic.set(i,URL.createObjectURL(v));for(const [i,v] of await every('recs')){if(i==='_me')ME={...v,...ME};else if(i==='_draft'){if(!kept&&!D.place&&!D.photos.length)D={...v,photos:v.photos||[]}}else if(!M.has(i))M.set(i,v)}}catch{L=null}
  if(want&&M.has(want)){S.cur=want;want=null}last();draw();store(L?'New records save on this device.':'This view can’t save. Anything you add is lost when you close it.');
- const late=setTimeout(()=>{if(L)store('New records save on this device.')},8000);use('downloads').then(x=>{dl=x;if(S.v==='recs'&&S.cur&&!$('one').contains(document.activeElement))one()});
+ const late=setTimeout(()=>{if(L)store('New records save on this device.')},8000);const web={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}};
+ use('downloads').then(x=>{dl=x||(window.claude?null:web);if(S.v==='recs'&&S.cur&&!$('one').contains(document.activeElement))one()});
  const [d,a,u]=await Promise.all(['db','assets','user'].map(use));let ed=false;try{ed=d&&(u?await u.canEdit():(await d.collection('records').get(),true))}catch{}
  if(!ed){clearTimeout(late);return}as=a;
  try{const g=await d.doc('settings/me').get();if(g.exists)ME={...clone(g.data()),...ME}}catch{}
