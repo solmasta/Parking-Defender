@@ -38,6 +38,8 @@ header h1{display:flex;gap:14px;align-items:center}header svg{width:58px;flex:no
 <h1><svg viewBox="0 0 58 58" aria-hidden="true"><rect x="2" y="2" width="54" height="54" rx="8" fill="#0a4aa8" stroke="#fff" stroke-width="3"/><path d="M8 20h26v20H8zM36 26h8l6 7v7H36z" fill="#fff"/><g fill="#fff" stroke="#0a4aa8" stroke-width="3"><circle cx="16" cy="42" r="5"/><circle cx="27" cy="42" r="5"/><circle cx="44" cy="42" r="5"/></g></svg>Parking Defender</h1>
 <nav class="row" id="tabs"><button data-v="park">I’m parked</button><button data-v="help">Help now</button><button data-v="recs">My records</button><button data-v="rules">State rules</button></nav>
 <p id="store" role="status">Opening your records</p></div></header>
+<div id="beta" class="band t" style="padding-block:12px" hidden><p class="in"><b>Free open beta through January 29.</b> Everything is free while we test. Tell whoever sent you the link what’s confusing or missing.</p></div>
+<script>if(!window.claude&&Date.now()<new Date(2027,0,30))document.getElementById('beta').hidden=false</script>
 <main>
 <style>
 #lot{position:relative;border-radius:12px;overflow:hidden;background:#30353d}#lot>svg{display:block;width:100%}
