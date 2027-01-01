@@ -24,6 +24,8 @@ Opened as an ordinary web page, the app keeps records in that browser on that de
 
 Public rest areas and their spot counts come from the US DOT truck stop parking list (2019, public domain). Truck stops and other lots are © OpenStreetMap contributors, under the Open Database License: https://www.openstreetmap.org/copyright
 
+Phone numbers, addresses and store numbers for the big chains come from All the Places (CC0, https://www.alltheplaces.xyz) and Road Ranger's store page, gathered in December 2026. Places marked as unconfirmed weren't on their chain's list. Exits marked "Near" are matched from OpenStreetMap by distance, so some are one exit off.
+
 A driver's location is used on their phone and isn't sent anywhere by the app.
 
 ## State coverage
