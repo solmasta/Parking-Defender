@@ -1,6 +1,7 @@
 // Lets Parking Defender open, and make its PDF, with no signal.
 // The newest version is used whenever the network answers within 4 seconds.
-const CACHE = 'parking-defender-v1';
+// Raise this number whenever parking.json changes, so saved copies get replaced.
+const CACHE = 'parking-defender-v2';
 const PDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 const FILES = ['./', 'parking.json', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
@@ -11,7 +12,10 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   await self.skipWaiting();
 })()));
 
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith('parking-defender-') && k !== CACHE) await caches.delete(k);
+  await self.clients.claim();
+})()));
 
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
