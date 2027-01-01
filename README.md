@@ -30,9 +30,9 @@ A driver's location is used on their phone and isn't sent anywhere by the app.
 
 ## State coverage
 
-Letters cite the law in 11 states: California, Connecticut, Florida, Georgia, Illinois, Indiana, Mississippi, North Carolina, Tennessee, Texas and Washington.
+Letters cite the law in 30 states: Arizona, Arkansas, California, Connecticut, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Mississippi, Missouri, Nevada, New York, North Carolina, Ohio, Oregon, South Carolina, Tennessee, Texas, Utah, Virginia, Washington and Wisconsin.
 
-The other 39 states and DC have basic information and a complaint office. Their letters leave the law out.
+The other 20 states and DC have basic information and a complaint office. Their letters leave the law out.
 
 Much of the basic information comes from a January 2024 Vermont Attorney General report, so some of it may have changed. The Tennessee, Indiana, Connecticut and Washington rules come from summaries, not the official text.
 
